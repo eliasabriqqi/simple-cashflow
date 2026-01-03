@@ -10,23 +10,9 @@ Database::Database() {
     db.open();
 }
 
-void Database::showRecord()
+Database::~Database()
 {
-    QSqlQuery query;
-    query.exec("SELECT date, sum, wallet, counterpart, operation, category, vat FROM cashflow_table");
-    while(query.next()) {
-
-        QDate date = query.value(0).toDate();
-        int sum = query.value(1).toInt();
-        QString wallet = query.value(2).toString();
-        QString counterpart = query.value(3).toString();
-        QString operation = query.value(4).toString();
-        QString category = query.value(5).toString();
-        int vat = query.value(6).toInt();
-        qDebug() << "-- " << date << " -- " << sum << " -- " << wallet << " -- " << counterpart << " -- " << operation << " -- " << category << " -- " << vat << " --" << "\n\n";
-    }
 
 }
-
 
 

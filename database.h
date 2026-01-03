@@ -10,7 +10,7 @@ class Database
 {
 public:
     Database();
-    void showRecord();
+    ~Database();
 };
 
 #endif // DATABASE_H

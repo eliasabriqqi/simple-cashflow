@@ -20,6 +20,6 @@ public:
 
 private:
     Ui::MainWindow *ui;
-    Table* table;
+    Table* table{};
 };
 #endif // MAINWINDOW_H

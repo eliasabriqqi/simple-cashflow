@@ -13,8 +13,9 @@ class Table : public QTableWidget
 public:
     Table(QWidget *parent = nullptr);
     ~Table();
+    void fillTable(Database* db);
 private:
-    Database* db;
+    Database* db{};
 };
 
 #endif // TABLE_H
