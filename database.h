@@ -1,16 +1,16 @@
-#ifndef DBCONNECTION_H
-#define DBCONNECTION_H
+#ifndef DATABASE_H
+#define DATABASE_H
 
 #include <QSqlDatabase>
 #include <QSqlQuery>
 #include <QDate>
 #include <QDebug>
 
-class DbConnection
+class Database
 {
 public:
-    DbConnection();
+    Database();
     void showRecord();
 };
 
-#endif // DBCONNECTION_H
+#endif // DATABASE_H

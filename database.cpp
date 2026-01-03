@@ -1,6 +1,6 @@
-#include "dbconnection.h"
+#include "database.h"
 
-DbConnection::DbConnection() {
+Database::Database() {
     QSqlDatabase db = QSqlDatabase::addDatabase("QPSQL");
     db.setHostName("localhost");
     db.setPort(5432);
@@ -8,10 +8,9 @@ DbConnection::DbConnection() {
     db.setUserName("postgres");
     db.setPassword("123456");
     db.open();
-
 }
 
-void DbConnection::showRecord()
+void Database::showRecord()
 {
     QSqlQuery query;
     query.exec("SELECT date, sum, wallet, counterpart, operation, category, vat FROM cashflow_table");
