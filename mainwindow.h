@@ -3,6 +3,7 @@
 
 #include <QMainWindow>
 #include "table.h"
+#include "totalsum.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -21,5 +22,7 @@ public:
 private:
     Ui::MainWindow *ui;
     Table* table{};
+    TotalSum* totalsum{};
+    TotalSum* totalvat{};
 };
 #endif // MAINWINDOW_H

@@ -13,9 +13,12 @@ class Table : public QTableWidget
 public:
     Table(QWidget *parent = nullptr);
     ~Table();
-    void fillTable(Database* db);
+    int sumBalance(int balanceCol);
+    int sumPaidVat(int balanceCol, int vatCol);
+
 private:
     Database* db{};
+    void fillTable(Database* db);
 };
 
 #endif // TABLE_H

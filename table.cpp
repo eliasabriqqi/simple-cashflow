@@ -15,6 +15,35 @@ Table::~Table()
 
 }
 
+int Table::sumBalance(int balanceCol)
+{
+    int sum = 0;
+
+    for (int i = 0; i < this->rowCount(); i++) {
+         QTableWidgetItem *sumItem = this->item(i, balanceCol);
+        if (sumItem) {
+             sum += sumItem->data(Qt::DisplayRole).toInt();
+        }
+    }
+
+    return sum;
+}
+
+int Table::sumPaidVat(int balanceCol, int vatCol)
+{
+    int sum = 0;
+
+    for (int i = 0; i < this->rowCount(); i++) {
+        QTableWidgetItem *sumItem = this->item(i, balanceCol);
+        QTableWidgetItem *vatItem = this->item(i, vatCol);
+        if (sumItem) {
+            sum += sumItem->data(Qt::DisplayRole).toInt() * vatItem->data(Qt::DisplayRole).toInt() / 100 * -1;
+        }
+    }
+
+    return sum;
+}
+
 void Table::fillTable(Database *db)
 {
     int currentRow = 0;
@@ -48,8 +77,10 @@ void Table::fillTable(Database *db)
         QTableWidgetItem *operationItem = new QTableWidgetItem(operation);
         this->setItem(currentRow, 5, operationItem);
 
+
         QTableWidgetItem *categoryItem = new QTableWidgetItem(category);
         this->setItem(currentRow, 6, categoryItem);
+
 
         QTableWidgetItem *vatItem = new QTableWidgetItem();
         vatItem->setData(Qt::DisplayRole, vat);
