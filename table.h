@@ -4,6 +4,7 @@
 #include <QTableWidget>
 #include <QTableWidgetItem>
 #include "database.h"
+#include "calendar.h"
 
 class Table : public QTableWidget
 {
@@ -14,11 +15,11 @@ public:
     Table(QWidget *parent = nullptr);
     ~Table();
     int sumBalance(int balanceCol);
-    int sumPaidVat(int balanceCol, int vatCol);
+    int sumVatBalance(int balanceCol, int vatCol);
+    void fillTable(QDate startDate = QDate::currentDate(), QDate endDate = QDate::currentDate());
 
 private:
     Database* db{};
-    void fillTable(Database* db);
 };
 
 #endif // TABLE_H

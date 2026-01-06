@@ -5,7 +5,7 @@ Calendar::Calendar(QWidget *parent) {
     createCalendarWgt();
     createDateEditor();
 
-    applyPeriodBtn = new QPushButton("Apply", this);
+    applyDateRangeBtn = new QPushButton("Apply", this);
 
 
 }

@@ -15,17 +15,18 @@ MainWindow::MainWindow(QWidget *parent)
     Calendar* calendar = new Calendar(this);
     calendarLayout->addWidget(calendar->startDateEditor);
     calendarLayout->addWidget(calendar->endDateEditor);
-    calendarLayout->addWidget(calendar->applyPeriodBtn);
+    calendarLayout->addWidget(calendar->applyDateRangeBtn);
     calendarLayout->addStretch();
     mainLayout->addLayout(calendarLayout);
 
     // Table
     table = new Table(centralWidget);
+    connect(calendar->applyDateRangeBtn, &QPushButton::clicked, table, [=]() {table->fillTable(calendar->startDateEditor->date(), calendar->endDateEditor->date());});
     mainLayout->addWidget(table);
 
     // Sum Balance
-    int balaceColumn = 2;
-    int balanceSum = table->sumBalance(balaceColumn);
+    int balanceColumn = 2;
+    int balanceSum = table->sumBalance(balanceColumn);
     totalsum = new TotalSum(this, "Balance: ", balanceSum);
 
     QHBoxLayout *totalSumLayout = new QHBoxLayout();
@@ -33,10 +34,11 @@ MainWindow::MainWindow(QWidget *parent)
     totalSumLayout->addWidget(totalsum->sumLabel);
     totalSumLayout->addStretch();
     mainLayout->addLayout(totalSumLayout);
+    connect(calendar->applyDateRangeBtn, &QPushButton::clicked, totalsum, [=]() {totalsum->updateTotalSum(table->sumBalance(balanceColumn));});
 
     // VAT Balance
     int vatColumn = 7;
-    int vatSum = table->sumPaidVat(balaceColumn, vatColumn);
+    int vatSum = table->sumVatBalance(balanceColumn, vatColumn);
     totalvat = new TotalSum(this, "Paid VAT: ", vatSum);
 
     QHBoxLayout *totalVatLayout = new QHBoxLayout();
@@ -44,6 +46,7 @@ MainWindow::MainWindow(QWidget *parent)
     totalVatLayout->addWidget(totalvat->sumLabel);
     totalVatLayout->addStretch();
     mainLayout->addLayout(totalVatLayout);
+    connect(calendar->applyDateRangeBtn, &QPushButton::clicked, totalvat, [=]() {totalvat->updateTotalSum(table->sumVatBalance(balanceColumn, vatColumn));});
 
     centralWidget->setLayout(mainLayout);
     setCentralWidget(centralWidget);

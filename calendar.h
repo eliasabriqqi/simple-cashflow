@@ -16,7 +16,7 @@ public:
     QDateEdit* endDateEditor{};
     void createDateEditor();
     void createCalendarWgt();
-    QPushButton* applyPeriodBtn{};
+    QPushButton* applyDateRangeBtn{};
 
 private:
     RangeCalendarWidget* startCalendarWgt{};

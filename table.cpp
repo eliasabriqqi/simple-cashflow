@@ -1,12 +1,14 @@
 #include "table.h"
 
 Table::Table(QWidget *parent) {
+
     this->setColumnCount(8);
     this->setHorizontalHeaderLabels(QStringList() << "" << "Date" << "Sum" << "Wallet" << "Counterpart" << "Operation" << "Category" << "VAT");
     this->setSortingEnabled(true);
 
     db = new Database();
-    this->fillTable(db);
+
+    this->fillTable(QDate::currentDate(), QDate::currentDate().addDays(1));
 
 }
 
@@ -29,7 +31,7 @@ int Table::sumBalance(int balanceCol)
     return sum;
 }
 
-int Table::sumPaidVat(int balanceCol, int vatCol)
+int Table::sumVatBalance(int balanceCol, int vatCol)
 {
     int sum = 0;
 
@@ -44,12 +46,16 @@ int Table::sumPaidVat(int balanceCol, int vatCol)
     return sum;
 }
 
-void Table::fillTable(Database *db)
+void Table::fillTable(QDate startDate, QDate endDate)
 {
+
+    this->setRowCount(0);
     int currentRow = 0;
 
+    this->setSortingEnabled(false);
+
     QSqlQuery query;
-    query.exec("SELECT date, sum, wallet, counterpart, operation, category, vat FROM cashflow_table");
+    query.exec("SELECT date, sum, wallet, counterpart, operation, category, vat FROM cashflow_table WHERE date BETWEEN '" + startDate.toString() + "' AND '" + endDate.toString() + "'");
 
     while (query.next()) {
         this->insertRow(currentRow);
@@ -88,4 +94,6 @@ void Table::fillTable(Database *db)
 
         currentRow++;
     }
+
+    this->setSortingEnabled(true);
 }

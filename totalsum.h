@@ -14,6 +14,9 @@ public:
     QLabel* titleLabel{};
     QLabel* sumLabel{};
     void setSumLabel(int sum);
+
+public slots:
+    void updateTotalSum(int sum);
 };
 
 #endif // TOTALSUM_H

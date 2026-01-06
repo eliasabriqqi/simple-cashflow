@@ -19,3 +19,8 @@ void TotalSum::setSumLabel(int sum)
     sumLabel->setText(QString::number(sum));
 }
 
+void TotalSum::updateTotalSum(int sum)
+{
+    sumLabel->setText(QString::number(sum));
+}
+
