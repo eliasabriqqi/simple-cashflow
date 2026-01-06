@@ -4,6 +4,7 @@
 #include <QMainWindow>
 #include "table.h"
 #include "totalsum.h"
+#include "calendar.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {

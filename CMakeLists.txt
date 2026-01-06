@@ -27,6 +27,8 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         database.h database.cpp
         table.h table.cpp
         totalsum.h totalsum.cpp
+        calendar.h calendar.cpp
+        rangecalendarwidget.h rangecalendarwidget.cpp
     )
 # Define target properties for Android with Qt 6 as:
 #    set_property(TARGET cashflow APPEND PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR
