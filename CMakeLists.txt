@@ -29,6 +29,7 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         totalsum.h totalsum.cpp
         calendar.h calendar.cpp
         rangecalendarwidget.h rangecalendarwidget.cpp
+        userinputwindow.h userinputwindow.cpp
     )
 # Define target properties for Android with Qt 6 as:
 #    set_property(TARGET cashflow APPEND PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR

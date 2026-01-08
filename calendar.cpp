@@ -7,7 +7,6 @@ Calendar::Calendar(QWidget *parent) {
 
     applyDateRangeBtn = new QPushButton("Apply", this);
 
-
 }
 
 void Calendar::createDateEditor()
@@ -15,7 +14,7 @@ void Calendar::createDateEditor()
 
     QDate today = QDate::currentDate();
 
-    startDateEditor = new QDateEdit(today);
+    startDateEditor = new QDateEdit(today, this);
     startDateEditor->setCalendarPopup(true);
     startDateEditor->setMaximumWidth(150);
     startDateEditor->setFocusPolicy(Qt::ClickFocus);
@@ -23,7 +22,7 @@ void Calendar::createDateEditor()
     startDateEditor->setMaximumDate(today);
     startDateEditor->setCalendarWidget(startCalendarWgt);
 
-    endDateEditor = new QDateEdit(today);
+    endDateEditor = new QDateEdit(today, this);
     endDateEditor->setCalendarPopup(true);
     endDateEditor->setMaximumWidth(150);
     endDateEditor->setFocusPolicy(Qt::ClickFocus);

@@ -48,8 +48,16 @@ MainWindow::MainWindow(QWidget *parent)
     mainLayout->addLayout(totalVatLayout);
     connect(calendar->applyDateRangeBtn, &QPushButton::clicked, totalvat, [=]() {totalvat->updateTotalSum(table->sumVatBalance(balanceColumn, vatColumn));});
 
+    // Show Input Window
+    UserInputWindow* userInputWindow = new UserInputWindow(this);
+    userInputWindow->showInputWindowBtn = new QPushButton("+", this);
+    userInputWindow->showInputWindowBtn->setFixedSize(50, 50);
+    totalVatLayout->addWidget(userInputWindow->showInputWindowBtn);
+    connect(userInputWindow->showInputWindowBtn, &QPushButton::clicked, userInputWindow, &UserInputWindow::showUserInputWindow);
+
     centralWidget->setLayout(mainLayout);
     setCentralWidget(centralWidget);
+
 }
 
 MainWindow::~MainWindow()

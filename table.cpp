@@ -5,6 +5,7 @@ Table::Table(QWidget *parent) {
     this->setColumnCount(8);
     this->setHorizontalHeaderLabels(QStringList() << "" << "Date" << "Sum" << "Wallet" << "Counterpart" << "Operation" << "Category" << "VAT");
     this->setSortingEnabled(true);
+    this->setSelectionBehavior(QAbstractItemView::SelectRows);
 
     db = new Database();
 

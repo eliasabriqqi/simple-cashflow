@@ -5,6 +5,7 @@
 #include "table.h"
 #include "totalsum.h"
 #include "calendar.h"
+#include "userinputwindow.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
