@@ -1,7 +1,6 @@
 #include "mainwindow.h"
 #include "./ui_mainwindow.h"
 
-
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
@@ -13,19 +12,41 @@ MainWindow::MainWindow(QWidget *parent)
     QWidget* centralWidget = new QWidget(this);
     QVBoxLayout* mainLayout = new QVBoxLayout();
 
-    // Calendar
+    // Actions & Calendar
+
+    QHBoxLayout *actionsCalendarHLayout = new QHBoxLayout();
+    QHBoxLayout *actionsLayout = new QHBoxLayout();
+    Actions* actions = new Actions(this);
+    actions->actionsCB = new QComboBox(this);
+    actions->actionsCB->addItem("Edit");
+    actions->actionsCB->addItem("Delete");
+    actions->actionsCB->setFixedWidth(100);
+    actions->actionsApplyBtn = new QPushButton("Apply", this);
+    actions->actionsApplyBtn->setFixedWidth(50);
+    actionsLayout->addWidget(actions->actionsCB);
+    actionsLayout->addWidget(actions->actionsApplyBtn);
+    actionsLayout->addStretch();
+
     QHBoxLayout *calendarLayout = new QHBoxLayout();
     Calendar* calendar = new Calendar(this);
     calendarLayout->addWidget(calendar->startDateEditor);
     calendarLayout->addWidget(calendar->endDateEditor);
     calendarLayout->addWidget(calendar->applyDateRangeBtn);
     calendarLayout->addStretch();
-    mainLayout->addLayout(calendarLayout);
+
+    actionsCalendarHLayout->addLayout(actionsLayout);
+    actionsCalendarHLayout->addStretch();
+    actionsCalendarHLayout->addLayout(calendarLayout);
+
+    mainLayout->addLayout(actionsCalendarHLayout);
 
     // Table
     table = new Table(centralWidget);
     connect(calendar->applyDateRangeBtn, &QPushButton::clicked, table, [=]() {table->fillTable(calendar->startDateEditor->date(), calendar->endDateEditor->date());});
     mainLayout->addWidget(table);
+
+    connect(actions->actionsApplyBtn, &QPushButton::clicked, table, [=]() {table->deleteRows(actions->actionsCB->currentText());});
+    connect(actions->actionsApplyBtn, &QPushButton::clicked, table, [=]() {table->fillTable(calendar->startDateEditor->date(), calendar->endDateEditor->date());});
 
     // Sum Balance
     int balanceColumn = 2;

@@ -182,5 +182,4 @@ void UserInputWindow::execInsertQuery()
         notificationLabel->setVisible(true);
     }
 
-
 }

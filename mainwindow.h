@@ -3,9 +3,10 @@
 
 #include <QMainWindow>
 #include "database.h"
+#include "actions.h"
+#include "calendar.h"
 #include "table.h"
 #include "totalsum.h"
-#include "calendar.h"
 #include "userinputwindow.h"
 
 QT_BEGIN_NAMESPACE

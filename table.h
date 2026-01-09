@@ -3,8 +3,11 @@
 
 #include <QTableWidget>
 #include <QTableWidgetItem>
+#include <QCheckBox>
 #include "database.h"
 #include "calendar.h"
+
+using namespace std;
 
 class Table : public QTableWidget
 {
@@ -17,9 +20,10 @@ public:
     int sumBalance(int balanceCol);
     int sumVatBalance(int balanceCol, int vatCol);
     void fillTable(QDate startDate = QDate::currentDate(), QDate endDate = QDate::currentDate());
+    QList<int> getRowId();
 
-private:
-    // Database* db{};
+public slots:
+    void deleteRows(QString actionsCBValue);
 };
 
 #endif // TABLE_H
