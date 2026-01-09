@@ -9,6 +9,7 @@
 #include <QLineEdit>
 #include <QDateEdit>
 #include <QComboBox>
+#include "database.h"
 
 class UserInputWindow : public QDialog
 {
@@ -21,6 +22,18 @@ public:
 
 public slots:
     void showUserInputWindow();
+    void execInsertQuery();
+
+private:
+    QDateEdit* inputDateEditor{};
+    QComboBox* inputFlowCB{};
+    QLineEdit* inputSumLine{};
+    QComboBox* inputWalletCB{};
+    QLineEdit* inputCounterpartLine{};
+    QLineEdit* inputOperationLine{};
+    QLineEdit* inputCategoryLine{};
+    QComboBox* inputVatCB{};
+    QLabel* notificationLabel{};
 
 };
 

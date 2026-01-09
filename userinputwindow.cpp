@@ -1,4 +1,5 @@
 #include "userinputwindow.h"
+#include <QDebug>
 
 UserInputWindow::UserInputWindow(QWidget *parent) {
     setModal(true);
@@ -13,92 +14,107 @@ UserInputWindow::UserInputWindow(QWidget *parent) {
 
     QVBoxLayout* inputDateLayout = new QVBoxLayout(this);
     QLabel* inputDateLabel = new QLabel("Date:", this);
-    QDateEdit* inutDateEditor = new QDateEdit(QDate::currentDate(), this);
-    inutDateEditor->setFixedWidth(150);
-    inutDateEditor->setCalendarPopup(true);
-    inutDateEditor->setMaximumDate(QDate::currentDate());
+    inputDateEditor = new QDateEdit(QDate::currentDate(), this);
+    inputDateEditor->setFixedWidth(150);
+    inputDateEditor->setCalendarPopup(true);
+    inputDateEditor->setMaximumDate(QDate::currentDate());
     inputDateLayout->addWidget(inputDateLabel);
-    inputDateLayout->addWidget(inutDateEditor);
+    inputDateLayout->addWidget(inputDateEditor);
+    inputDateLayout->addStretch();
 
     QVBoxLayout* inputFlowLayout = new QVBoxLayout(this);
     QLabel* inputFlowLabel = new QLabel("Flow:", this);
-    QComboBox* inutFlowCB = new QComboBox(this);
-    inutFlowCB->addItem("expense");
-    inutFlowCB->addItem("income");
-    inutFlowCB->setFixedWidth(150);
+    inputFlowCB = new QComboBox(this);
+    inputFlowCB->addItem("expense");
+    inputFlowCB->addItem("income");
+    inputFlowCB->setFixedWidth(150);
     inputFlowLayout->addWidget(inputFlowLabel);
-    inputFlowLayout->addWidget(inutFlowCB);
+    inputFlowLayout->addWidget(inputFlowCB);
+    inputFlowLayout->addStretch();
 
     hLayout->addLayout(inputDateLayout);
     hLayout->addStretch();
     hLayout->addLayout(inputFlowLayout);
 
-
     // Sum Input
 
     QVBoxLayout* inputSumLayout = new QVBoxLayout(this);
     QLabel* inputSumLabel = new QLabel("Sum:", this);
-    QLineEdit* inutSumLine = new QLineEdit(this);
-    inutSumLine->setFixedWidth(150);
+    inputSumLine = new QLineEdit(this);
+    inputSumLine->setFixedWidth(150);
     inputSumLayout->addWidget(inputSumLabel);
-    inputSumLayout->addWidget(inutSumLine);
+    inputSumLayout->addWidget(inputSumLine);
     inputSumLayout->addStretch();
 
     // Wallet Input
 
     QVBoxLayout* inputWalletLayout = new QVBoxLayout(this);
     QLabel* inputWalletLabel = new QLabel("Wallet:", this);
-    QComboBox* inutWalletCB = new QComboBox(this);
-    inutWalletCB->addItem("Tbank");
-    inutWalletCB->addItem("Sber");
-    inutWalletCB->addItem("Cash");
-    inutWalletCB->setFixedWidth(150);
+    inputWalletCB = new QComboBox(this);
+    inputWalletCB->addItem("Tbank");
+    inputWalletCB->addItem("Sber");
+    inputWalletCB->addItem("Cash");
+    inputWalletCB->setFixedWidth(150);
     inputWalletLayout->addWidget(inputWalletLabel);
-    inputWalletLayout->addWidget(inutWalletCB);
+    inputWalletLayout->addWidget(inputWalletCB);
     inputWalletLayout->addStretch();
 
     // Counterpart Input
 
     QVBoxLayout* inputCounterpartLayout = new QVBoxLayout(this);
     QLabel* inputCounterpartLabel = new QLabel("Counterpart:", this);
-    QLineEdit* inutCounterpartLine = new QLineEdit(this);
-    inutCounterpartLine->setFixedWidth(150);
+    inputCounterpartLine = new QLineEdit(this);
+    inputCounterpartLine->setFixedWidth(150);
     inputCounterpartLayout->addWidget(inputCounterpartLabel);
-    inputCounterpartLayout->addWidget(inutCounterpartLine);
+    inputCounterpartLayout->addWidget(inputCounterpartLine);
     inputCounterpartLayout->addStretch();
 
     // Operation Input
 
     QVBoxLayout* inputOperationLayout = new QVBoxLayout(this);
     QLabel* inputOperationLabel = new QLabel("Operation:", this);
-    QLineEdit* inutOperationLine = new QLineEdit(this);
-    inutOperationLine->setFixedWidth(150);
+    inputOperationLine = new QLineEdit(this);
+    inputOperationLine->setFixedWidth(150);
     inputOperationLayout->addWidget(inputOperationLabel);
-    inputOperationLayout->addWidget(inutOperationLine);
+    inputOperationLayout->addWidget(inputOperationLine);
     inputOperationLayout->addStretch();
 
-    // Category Input
+    // Category Input & Notification
+
+    QHBoxLayout* categoryNotificationHLayout = new QHBoxLayout(this);
 
     QVBoxLayout* inputCategoryLayout = new QVBoxLayout(this);
     QLabel* inputCategoryLabel = new QLabel("Category:", this);
-    QLineEdit* inutCategoryLine = new QLineEdit(this);
-    inutCategoryLine->setFixedWidth(150);
+    inputCategoryLine = new QLineEdit(this);
+    inputCategoryLine->setFixedWidth(150);
     inputCategoryLayout->addWidget(inputCategoryLabel);
-    inputCategoryLayout->addWidget(inutCategoryLine);
+    inputCategoryLayout->addWidget(inputCategoryLine);
     inputCategoryLayout->addStretch();
+
+    QVBoxLayout* notificationLayout = new QVBoxLayout(this);
+    notificationLabel = new QLabel(this);
+    notificationLabel->setText("Fill out every field");
+    notificationLabel->setStyleSheet("QLabel { color : red; }");
+    notificationLabel->setFixedWidth(150);
+    notificationLabel->setVisible(false);
+    notificationLayout->addWidget(notificationLabel);
+
+    categoryNotificationHLayout->addLayout(inputCategoryLayout);
+    categoryNotificationHLayout->addStretch();
+    categoryNotificationHLayout->addLayout(notificationLayout);
 
     // VAT Input
 
     QHBoxLayout* inputVatBtnLayout = new QHBoxLayout(this);
     QVBoxLayout* inputVatLayout = new QVBoxLayout(this);
-    QLabel* inputVatLabel = new QLabel("VAT:", this);
-    QComboBox* inutVatCB = new QComboBox(this);
-    inutVatCB->addItem("22%");
-    inutVatCB->addItem("10%");
-    inutVatCB->addItem("0");
-    inutVatCB->setFixedWidth(70);
+    QLabel* inputVatLabel = new QLabel("VAT(%):", this);
+    inputVatCB = new QComboBox(this);
+    inputVatCB->addItem("22");
+    inputVatCB->addItem("10");
+    inputVatCB->addItem("0");
+    inputVatCB->setFixedWidth(70);
     inputVatLayout->addWidget(inputVatLabel);
-    inputVatLayout->addWidget(inutVatCB);
+    inputVatLayout->addWidget(inputVatCB);
     inputVatLayout->addStretch();
 
     // Add & Cancel Buttons
@@ -115,18 +131,56 @@ UserInputWindow::UserInputWindow(QWidget *parent) {
     inputVatBtnLayout->addStretch();
     inputVatBtnLayout->addLayout(buttonsLayout);
 
-
     mainDialogLayout->addLayout(hLayout);
     mainDialogLayout->addLayout(inputSumLayout);
     mainDialogLayout->addLayout(inputWalletLayout);
     mainDialogLayout->addLayout(inputCounterpartLayout);
     mainDialogLayout->addLayout(inputOperationLayout);
-    mainDialogLayout->addLayout(inputCategoryLayout);
+    mainDialogLayout->addLayout(categoryNotificationHLayout);
     mainDialogLayout->addLayout(inputVatBtnLayout);
 
+    connect(addBtn, &QPushButton::clicked, this, &UserInputWindow::execInsertQuery);
+    connect(cancelBtn, &QPushButton::clicked, this, &QDialog::close);
 }
 
 void UserInputWindow::showUserInputWindow()
 {
     show();
+}
+
+void UserInputWindow::execInsertQuery()
+{
+
+    if (inputSumLine->text() != "" && inputSumLine->text() != "" && inputCounterpartLine->text() != "" && inputOperationLine->text() != "" && inputCategoryLine->text() != "") {
+        QSqlQuery query;
+        query.prepare("INSERT INTO cashflow_table (date, sum, wallet, counterpart, operation, category, vat) VALUES (:date, :sum, :wallet, :counterpart, :operation, :category, :vat)");
+        query.bindValue(":date", inputDateEditor->date().toString());
+
+        int inputSum = inputSumLine->text().toInt();
+
+        if (inputFlowCB->currentText() == "expense" && inputSum > 0 || inputFlowCB->currentText() == "income" && inputSum < 0) {
+            inputSum = inputSum * -1;
+        }
+
+        query.bindValue(":sum", inputSum);
+        query.bindValue(":wallet", inputWalletCB->currentText());
+        query.bindValue(":counterpart", inputCounterpartLine->text());
+        query.bindValue(":operation", inputOperationLine->text());
+        query.bindValue(":category", inputCategoryLine->text());
+        query.bindValue(":vat", inputVatCB->currentText().toInt());
+        query.exec();
+
+        inputSumLine->clear();
+        inputCounterpartLine->clear();
+        inputOperationLine->clear();
+        inputCategoryLine->clear();
+        notificationLabel->setVisible(false);
+
+        this->close();
+
+    } else {
+        notificationLabel->setVisible(true);
+    }
+
+
 }

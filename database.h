@@ -6,8 +6,11 @@
 #include <QDate>
 #include <QDebug>
 
-class Database
+class Database : public QObject
 {
+
+    Q_OBJECT
+
 public:
     Database();
     ~Database();

@@ -19,7 +19,7 @@ public:
     void fillTable(QDate startDate = QDate::currentDate(), QDate endDate = QDate::currentDate());
 
 private:
-    Database* db{};
+    // Database* db{};
 };
 
 #endif // TABLE_H

@@ -7,7 +7,7 @@ Table::Table(QWidget *parent) {
     this->setSortingEnabled(true);
     this->setSelectionBehavior(QAbstractItemView::SelectRows);
 
-    db = new Database();
+    // db = new Database();
 
     this->fillTable(QDate::currentDate(), QDate::currentDate().addDays(1));
 
@@ -60,7 +60,7 @@ void Table::fillTable(QDate startDate, QDate endDate)
 
     while (query.next()) {
         this->insertRow(currentRow);
-        QString date = query.value(0).toDate().toString();
+        QDate date = query.value(0).toDate();
         int sum = query.value(1).toInt();
         QString wallet = query.value(2).toString();
         QString counterpart = query.value(3).toString();
@@ -68,7 +68,8 @@ void Table::fillTable(QDate startDate, QDate endDate)
         QString category = query.value(5).toString();
         int vat = query.value(6).toInt();
 
-        QTableWidgetItem *dateItem = new QTableWidgetItem(date);
+        QTableWidgetItem *dateItem = new QTableWidgetItem();
+        dateItem->setData(Qt::DisplayRole, date);
         this->setItem(currentRow, 1, dateItem);
 
         QTableWidgetItem *sumItem = new QTableWidgetItem();

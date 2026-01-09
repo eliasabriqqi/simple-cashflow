@@ -2,6 +2,7 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
+#include "database.h"
 #include "table.h"
 #include "totalsum.h"
 #include "calendar.h"
@@ -23,6 +24,7 @@ public:
 
 private:
     Ui::MainWindow *ui;
+    Database* db{};
     Table* table{};
     TotalSum* totalsum{};
     TotalSum* totalvat{};
