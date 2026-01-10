@@ -21,6 +21,7 @@ public:
     int sumVatBalance(int balanceCol, int vatCol);
     void fillTable(QDate startDate = QDate::currentDate(), QDate endDate = QDate::currentDate());
     QList<int> getRowId();
+    int getRowNum();
 
 public slots:
     void deleteRows(QString actionsCBValue);

@@ -10,6 +10,8 @@
 #include <QDateEdit>
 #include <QComboBox>
 #include "database.h"
+#include "table.h"
+#include "calendar.h"
 
 class UserInputWindow : public QDialog
 {
@@ -18,13 +20,11 @@ class UserInputWindow : public QDialog
 
 public:
     UserInputWindow(QWidget *parent = nullptr);
-    QPushButton* showInputWindowBtn{};
+    QPushButton* okBtn{};
+    QPushButton* cancelBtn{};
+    virtual QString getQueryString();
 
-public slots:
-    void showUserInputWindow();
-    void execInsertQuery();
-
-private:
+protected:
     QDateEdit* inputDateEditor{};
     QComboBox* inputFlowCB{};
     QLineEdit* inputSumLine{};
@@ -35,6 +35,12 @@ private:
     QComboBox* inputVatCB{};
     QLabel* notificationLabel{};
 
+public slots:
+    void showUserInputWindow();
+    void execQuery(Table* table, Calendar* calendar);
+
+private:
+    QString queryString{};
 };
 
 #endif // USERINPUTWINDOW_H

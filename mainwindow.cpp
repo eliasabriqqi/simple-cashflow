@@ -13,7 +13,6 @@ MainWindow::MainWindow(QWidget *parent)
     QVBoxLayout* mainLayout = new QVBoxLayout();
 
     // Actions & Calendar
-
     QHBoxLayout *actionsCalendarHLayout = new QHBoxLayout();
     QHBoxLayout *actionsLayout = new QHBoxLayout();
     Actions* actions = new Actions(this);
@@ -46,18 +45,18 @@ MainWindow::MainWindow(QWidget *parent)
     mainLayout->addWidget(table);
 
     connect(actions->actionsApplyBtn, &QPushButton::clicked, table, [=]() {table->deleteRows(actions->actionsCB->currentText());});
-    connect(actions->actionsApplyBtn, &QPushButton::clicked, table, [=]() {table->fillTable(calendar->startDateEditor->date(), calendar->endDateEditor->date());});
 
     // Sum Balance
     int balanceColumn = 2;
     int balanceSum = table->sumBalance(balanceColumn);
     totalsum = new TotalSum(this, "Balance: ", balanceSum);
 
+    QHBoxLayout *sumVatBtnHLayout = new QHBoxLayout();
+    QVBoxLayout *sumVatVLayout = new QVBoxLayout();
     QHBoxLayout *totalSumLayout = new QHBoxLayout();
     totalSumLayout->addWidget(totalsum->titleLabel);
     totalSumLayout->addWidget(totalsum->sumLabel);
     totalSumLayout->addStretch();
-    mainLayout->addLayout(totalSumLayout);
     connect(calendar->applyDateRangeBtn, &QPushButton::clicked, totalsum, [=]() {totalsum->updateTotalSum(table->sumBalance(balanceColumn));});
 
     // VAT Balance
@@ -69,15 +68,30 @@ MainWindow::MainWindow(QWidget *parent)
     totalVatLayout->addWidget(totalvat->titleLabel);
     totalVatLayout->addWidget(totalvat->sumLabel);
     totalVatLayout->addStretch();
-    mainLayout->addLayout(totalVatLayout);
+    sumVatVLayout->addLayout(totalSumLayout);
+    sumVatVLayout->addLayout(totalVatLayout);
+
     connect(calendar->applyDateRangeBtn, &QPushButton::clicked, totalvat, [=]() {totalvat->updateTotalSum(table->sumVatBalance(balanceColumn, vatColumn));});
 
-    // Show Input Window
-    UserInputWindow* userInputWindow = new UserInputWindow(this);
-    userInputWindow->showInputWindowBtn = new QPushButton("+", this);
-    userInputWindow->showInputWindowBtn->setFixedSize(50, 50);
-    totalVatLayout->addWidget(userInputWindow->showInputWindowBtn);
-    connect(userInputWindow->showInputWindowBtn, &QPushButton::clicked, userInputWindow, &UserInputWindow::showUserInputWindow);
+    // Show Input Insert Window
+    QHBoxLayout *showInsertWindowBtnLayout = new QHBoxLayout();
+    UserInputInsertWindow* userInputInsertWindow = new UserInputInsertWindow(this);
+    userInputInsertWindow->showInputInsertWindowBtn = new QPushButton("+", this);
+    userInputInsertWindow->showInputInsertWindowBtn->setFixedSize(50, 50);
+    showInsertWindowBtnLayout->addWidget(userInputInsertWindow->showInputInsertWindowBtn);
+    sumVatBtnHLayout->addLayout(sumVatVLayout);
+    sumVatBtnHLayout->addLayout(showInsertWindowBtnLayout);
+    mainLayout->addLayout(sumVatBtnHLayout);
+    connect(userInputInsertWindow->showInputInsertWindowBtn, &QPushButton::clicked, userInputInsertWindow, &UserInputInsertWindow::showUserInputWindow);
+    connect(userInputInsertWindow->okBtn, &QPushButton::clicked, userInputInsertWindow, [=]() {userInputInsertWindow->execQuery(table, calendar);});
+    connect(userInputInsertWindow->cancelBtn, &QPushButton::clicked, userInputInsertWindow, &QDialog::close);
+
+    // Show Input Edit Window
+    UserInputEditWindow* userInputEditWindow = new UserInputEditWindow(this);
+    connect(actions->actionsApplyBtn, &QPushButton::clicked, userInputEditWindow, [=]() {userInputEditWindow->showUserInputWindow(actions->actionsCB->currentText(), table);});
+    connect(userInputEditWindow->cancelBtn, &QPushButton::clicked, userInputEditWindow, &QDialog::close);
+    connect(userInputEditWindow->okBtn, &QPushButton::clicked, userInputEditWindow, [=]() {userInputEditWindow->execQuery(table, calendar);});
+    connect(actions->actionsApplyBtn, &QPushButton::clicked, table, [=]() {if(actions->actionsCB->currentText() == "Delete") {table->fillTable(calendar->startDateEditor->date(), calendar->endDateEditor->date());} ;});
 
     centralWidget->setLayout(mainLayout);
     setCentralWidget(centralWidget);

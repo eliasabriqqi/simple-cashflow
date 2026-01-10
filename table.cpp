@@ -53,7 +53,7 @@ void Table::fillTable(QDate startDate, QDate endDate)
     this->setSortingEnabled(false);
 
     QSqlQuery query;
-    query.exec("SELECT id, date, sum, wallet, counterpart, operation, category, vat FROM cashflow_table WHERE date BETWEEN '" + startDate.toString() + "' AND '" + endDate.toString() + "'");
+    query.exec("SELECT id, date, sum, wallet, counterpart, operation, category, vat FROM cashflow_table WHERE date BETWEEN '" + startDate.toString() + "' AND '" + endDate.toString() + "' ORDER BY id ASC");
 
     while (query.next()) {
 
@@ -125,6 +125,17 @@ QList<int> Table::getRowId()
     return rowIdList;
 }
 
+int Table::getRowNum()
+{
+    for (int i = 0; i < this->rowCount(); i++) {
+        QTableWidgetItem* item = this->item(i, 0);
+        if (item && item->checkState() == Qt::Checked) {
+            return i;
+        }
+    }
+    return -1;
+}
+
 void Table::deleteRows(QString actionsCBValue)
 {
 
@@ -137,7 +148,6 @@ void Table::deleteRows(QString actionsCBValue)
             query.prepare("DELETE FROM cashflow_table WHERE id = :id");
             query.bindValue(":id", rowIdList[i]);
             query.exec();
-
         }
     }
 }

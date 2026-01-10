@@ -1,10 +1,8 @@
 #include "userinputwindow.h"
-#include <QDebug>
 
 UserInputWindow::UserInputWindow(QWidget *parent) {
     setModal(true);
-    setWindowTitle("Add new expenses");
-    setFixedSize(400, 500);
+    setFixedSize(350, 480);
 
     QVBoxLayout* mainDialogLayout = new QVBoxLayout(this);
 
@@ -15,7 +13,7 @@ UserInputWindow::UserInputWindow(QWidget *parent) {
     QVBoxLayout* inputDateLayout = new QVBoxLayout(this);
     QLabel* inputDateLabel = new QLabel("Date:", this);
     inputDateEditor = new QDateEdit(QDate::currentDate(), this);
-    inputDateEditor->setFixedWidth(150);
+    inputDateEditor->setFixedWidth(130);
     inputDateEditor->setCalendarPopup(true);
     inputDateEditor->setMaximumDate(QDate::currentDate());
     inputDateLayout->addWidget(inputDateLabel);
@@ -41,7 +39,7 @@ UserInputWindow::UserInputWindow(QWidget *parent) {
     QVBoxLayout* inputSumLayout = new QVBoxLayout(this);
     QLabel* inputSumLabel = new QLabel("Sum:", this);
     inputSumLine = new QLineEdit(this);
-    inputSumLine->setFixedWidth(150);
+    inputSumLine->setFixedWidth(120);
     inputSumLayout->addWidget(inputSumLabel);
     inputSumLayout->addWidget(inputSumLine);
     inputSumLayout->addStretch();
@@ -54,7 +52,7 @@ UserInputWindow::UserInputWindow(QWidget *parent) {
     inputWalletCB->addItem("Tbank");
     inputWalletCB->addItem("Sber");
     inputWalletCB->addItem("Cash");
-    inputWalletCB->setFixedWidth(150);
+    inputWalletCB->setFixedWidth(120);
     inputWalletLayout->addWidget(inputWalletLabel);
     inputWalletLayout->addWidget(inputWalletCB);
     inputWalletLayout->addStretch();
@@ -64,7 +62,7 @@ UserInputWindow::UserInputWindow(QWidget *parent) {
     QVBoxLayout* inputCounterpartLayout = new QVBoxLayout(this);
     QLabel* inputCounterpartLabel = new QLabel("Counterpart:", this);
     inputCounterpartLine = new QLineEdit(this);
-    inputCounterpartLine->setFixedWidth(150);
+    inputCounterpartLine->setFixedWidth(170);
     inputCounterpartLayout->addWidget(inputCounterpartLabel);
     inputCounterpartLayout->addWidget(inputCounterpartLine);
     inputCounterpartLayout->addStretch();
@@ -74,7 +72,7 @@ UserInputWindow::UserInputWindow(QWidget *parent) {
     QVBoxLayout* inputOperationLayout = new QVBoxLayout(this);
     QLabel* inputOperationLabel = new QLabel("Operation:", this);
     inputOperationLine = new QLineEdit(this);
-    inputOperationLine->setFixedWidth(150);
+    inputOperationLine->setFixedWidth(170);
     inputOperationLayout->addWidget(inputOperationLabel);
     inputOperationLayout->addWidget(inputOperationLine);
     inputOperationLayout->addStretch();
@@ -86,7 +84,7 @@ UserInputWindow::UserInputWindow(QWidget *parent) {
     QVBoxLayout* inputCategoryLayout = new QVBoxLayout(this);
     QLabel* inputCategoryLabel = new QLabel("Category:", this);
     inputCategoryLine = new QLineEdit(this);
-    inputCategoryLine->setFixedWidth(150);
+    inputCategoryLine->setFixedWidth(170);
     inputCategoryLayout->addWidget(inputCategoryLabel);
     inputCategoryLayout->addWidget(inputCategoryLine);
     inputCategoryLayout->addStretch();
@@ -112,7 +110,8 @@ UserInputWindow::UserInputWindow(QWidget *parent) {
     inputVatCB->addItem("22");
     inputVatCB->addItem("10");
     inputVatCB->addItem("0");
-    inputVatCB->setFixedWidth(70);
+    inputVatCB->setFixedWidth(50);
+
     inputVatLayout->addWidget(inputVatLabel);
     inputVatLayout->addWidget(inputVatCB);
     inputVatLayout->addStretch();
@@ -120,11 +119,11 @@ UserInputWindow::UserInputWindow(QWidget *parent) {
     // Add & Cancel Buttons
 
     QHBoxLayout* buttonsLayout = new QHBoxLayout(this);
-    QPushButton* addBtn = new QPushButton("Add", this);
-    addBtn->setFixedWidth(70);
-    QPushButton* cancelBtn = new QPushButton("Cancel", this);
+    okBtn = new QPushButton("Ok", this);
+    okBtn->setFixedWidth(70);
+    cancelBtn = new QPushButton("Cancel", this);
     cancelBtn->setFixedWidth(70);
-    buttonsLayout->addWidget(addBtn);
+    buttonsLayout->addWidget(okBtn);
     buttonsLayout->addWidget(cancelBtn);
     buttonsLayout->addStretch();
     inputVatBtnLayout->addLayout(inputVatLayout);
@@ -139,8 +138,11 @@ UserInputWindow::UserInputWindow(QWidget *parent) {
     mainDialogLayout->addLayout(categoryNotificationHLayout);
     mainDialogLayout->addLayout(inputVatBtnLayout);
 
-    connect(addBtn, &QPushButton::clicked, this, &UserInputWindow::execInsertQuery);
-    connect(cancelBtn, &QPushButton::clicked, this, &QDialog::close);
+}
+
+QString UserInputWindow::getQueryString()
+{
+    return queryString;
 }
 
 void UserInputWindow::showUserInputWindow()
@@ -148,12 +150,15 @@ void UserInputWindow::showUserInputWindow()
     show();
 }
 
-void UserInputWindow::execInsertQuery()
+void UserInputWindow::execQuery(Table* table, Calendar* calendar)
 {
 
     if (inputSumLine->text() != "" && inputSumLine->text() != "" && inputCounterpartLine->text() != "" && inputOperationLine->text() != "" && inputCategoryLine->text() != "") {
+
         QSqlQuery query;
-        query.prepare("INSERT INTO cashflow_table (date, sum, wallet, counterpart, operation, category, vat) VALUES (:date, :sum, :wallet, :counterpart, :operation, :category, :vat)");
+        QString queryString = getQueryString();
+
+        query.prepare(queryString);
         query.bindValue(":date", inputDateEditor->date().toString());
 
         int inputSum = inputSumLine->text().toInt();
@@ -167,8 +172,20 @@ void UserInputWindow::execInsertQuery()
         query.bindValue(":counterpart", inputCounterpartLine->text());
         query.bindValue(":operation", inputOperationLine->text());
         query.bindValue(":category", inputCategoryLine->text());
+
+        if (inputFlowCB->currentText() == "income") {
+            inputVatCB->setCurrentText("0");
+        }
+
         query.bindValue(":vat", inputVatCB->currentText().toInt());
+
+        if (table->getRowId().size() != 0) {
+            query.bindValue(":id", table->getRowId().at(0));
+        }
+
         query.exec();
+
+        table->fillTable(calendar->startDateEditor->date(), calendar->endDateEditor->date());
 
         inputSumLine->clear();
         inputCounterpartLine->clear();
@@ -178,8 +195,7 @@ void UserInputWindow::execInsertQuery()
 
         this->close();
 
-    } else {
-        notificationLabel->setVisible(true);
-    }
-
+    }  else {
+                notificationLabel->setVisible(true);
+            }
 }

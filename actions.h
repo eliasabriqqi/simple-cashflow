@@ -2,7 +2,6 @@
 #define ACTIONS_H
 
 #include <QObject>
-#include "database.h"
 #include <QComboBox>
 #include <QPushButton>
 
