@@ -58,6 +58,7 @@ MainWindow::MainWindow(QWidget *parent)
     totalSumLayout->addWidget(totalsum->sumLabel);
     totalSumLayout->addStretch();
     connect(calendar->applyDateRangeBtn, &QPushButton::clicked, totalsum, [=]() {totalsum->updateTotalSum(table->sumBalance(balanceColumn));});
+    connect(table->selectionModel(), &QItemSelectionModel::selectionChanged, totalsum, [=]() {totalsum->updateTotalSum(table->sumBalance(balanceColumn));});
 
     // VAT Balance
     int vatColumn = 7;
@@ -70,8 +71,8 @@ MainWindow::MainWindow(QWidget *parent)
     totalVatLayout->addStretch();
     sumVatVLayout->addLayout(totalSumLayout);
     sumVatVLayout->addLayout(totalVatLayout);
-
     connect(calendar->applyDateRangeBtn, &QPushButton::clicked, totalvat, [=]() {totalvat->updateTotalSum(table->sumVatBalance(balanceColumn, vatColumn));});
+    connect(table->selectionModel(), &QItemSelectionModel::selectionChanged, totalvat, [=]() {totalvat->updateTotalSum(table->sumVatBalance(balanceColumn, vatColumn));});
 
     // Show Input Insert Window
     QHBoxLayout *showInsertWindowBtnLayout = new QHBoxLayout();

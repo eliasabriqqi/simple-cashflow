@@ -10,38 +10,106 @@ Table::Table(QWidget *parent) {
 
 }
 
-Table::~Table()
-{
+Table::~Table() {}
 
-}
+// int Table::sumVatBalance(int balanceCol, int vatCol)
+// {
+//     int sum = 0;
+
+//     for (int i = 0; i < this->rowCount(); i++) {
+//         QTableWidgetItem *sumItem = this->item(i, balanceCol);
+//         QTableWidgetItem *vatItem = this->item(i, vatCol);
+//         if (sumItem) {
+//             sum += sumItem->data(Qt::DisplayRole).toInt() * vatItem->data(Qt::DisplayRole).toInt() / 100 * -1;
+//         }
+//     }
+
+//     return sum;
+// }
 
 int Table::sumBalance(int balanceCol)
 {
-    int sum = 0;
+    QList<QTableWidgetItem*> selectedItems = this->selectedItems();
 
-    for (int i = 0; i < this->rowCount(); i++) {
-         QTableWidgetItem *sumItem = this->item(i, balanceCol);
-        if (sumItem) {
-             sum += sumItem->data(Qt::DisplayRole).toInt();
+    if (selectedItems.isEmpty()) {
+        int sum = 0;
+
+        for (int i = 0; i < this->rowCount(); i++) {
+            QTableWidgetItem *sumItem = this->item(i, balanceCol);
+            if (sumItem) {
+                sum += sumItem->data(Qt::DisplayRole).toInt();
+            }
         }
-    }
 
-    return sum;
+        return sum;
+
+    } else {
+
+        QSet<int> uniqueSelectedRows;
+        for (QTableWidgetItem* item : selectedItems) {
+            if (item) {
+                uniqueSelectedRows.insert(item->row());
+            }
+        }
+
+        int totalSum = 0;
+        for (int row : uniqueSelectedRows) {
+
+                QTableWidgetItem* item = this->item(row, balanceCol);
+                if (item) {
+                    int value = item->text().toInt();
+                    totalSum += value;
+                }
+
+        }
+
+        return totalSum;
+    }
 }
 
 int Table::sumVatBalance(int balanceCol, int vatCol)
 {
-    int sum = 0;
 
-    for (int i = 0; i < this->rowCount(); i++) {
-        QTableWidgetItem *sumItem = this->item(i, balanceCol);
-        QTableWidgetItem *vatItem = this->item(i, vatCol);
-        if (sumItem) {
-            sum += sumItem->data(Qt::DisplayRole).toInt() * vatItem->data(Qt::DisplayRole).toInt() / 100 * -1;
+    QList<QTableWidgetItem*> selectedItems = this->selectedItems();
+
+    if (selectedItems.isEmpty()) {
+
+        int sum = 0;
+
+        for (int i = 0; i < this->rowCount(); i++) {
+            QTableWidgetItem *sumItem = this->item(i, balanceCol);
+            QTableWidgetItem *vatItem = this->item(i, vatCol);
+            if (sumItem) {
+                sum += sumItem->data(Qt::DisplayRole).toInt() * vatItem->data(Qt::DisplayRole).toInt() / 100 * -1;
+            }
         }
+
+        return sum;
+
+    } else {
+
+        QSet<int> uniqueSelectedRows;
+        for (QTableWidgetItem* item : selectedItems) {
+            if (item) {
+                uniqueSelectedRows.insert(item->row());
+            }
+        }
+        int totalVat = 0;
+        for (int row : uniqueSelectedRows) {
+
+                QTableWidgetItem* balanceItem = this->item(row, balanceCol);
+                QTableWidgetItem* vatItem = this->item(row, vatCol);
+                if (balanceItem) {
+                    int balanceValue = balanceItem->text().toInt();
+                    int vatValue = vatItem->text().toInt();
+                    totalVat += balanceValue * vatValue / 100 * -1;
+                }
+        }
+
+        return totalVat;
     }
 
-    return sum;
+
 }
 
 void Table::fillTable(QDate startDate, QDate endDate)
