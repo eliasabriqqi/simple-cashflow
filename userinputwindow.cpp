@@ -8,7 +8,7 @@ UserInputWindow::UserInputWindow(QWidget *parent) {
 
     // Date Input - left, Flow Input - right
 
-    QHBoxLayout* hLayout = new QHBoxLayout(this);
+    QHBoxLayout* dateFlowHLayout = new QHBoxLayout(this);
 
     QVBoxLayout* inputDateLayout = new QVBoxLayout(this);
     QLabel* inputDateLabel = new QLabel("Date:", this);
@@ -30,9 +30,9 @@ UserInputWindow::UserInputWindow(QWidget *parent) {
     inputFlowLayout->addWidget(inputFlowCB);
     inputFlowLayout->addStretch();
 
-    hLayout->addLayout(inputDateLayout);
-    hLayout->addStretch();
-    hLayout->addLayout(inputFlowLayout);
+    dateFlowHLayout->addLayout(inputDateLayout);
+    dateFlowHLayout->addStretch();
+    dateFlowHLayout->addLayout(inputFlowLayout);
 
     // Sum Input
 
@@ -112,6 +112,8 @@ UserInputWindow::UserInputWindow(QWidget *parent) {
     inputVatCB->addItem("0");
     inputVatCB->setFixedWidth(50);
 
+    connect(inputFlowCB, &QComboBox::currentTextChanged, inputVatCB, [=](){if(inputFlowCB->currentText()=="income"){inputVatCB->setEnabled(false);}else{inputVatCB->setEnabled(true);}});
+
     inputVatLayout->addWidget(inputVatLabel);
     inputVatLayout->addWidget(inputVatCB);
     inputVatLayout->addStretch();
@@ -130,7 +132,7 @@ UserInputWindow::UserInputWindow(QWidget *parent) {
     inputVatBtnLayout->addStretch();
     inputVatBtnLayout->addLayout(buttonsLayout);
 
-    mainDialogLayout->addLayout(hLayout);
+    mainDialogLayout->addLayout(dateFlowHLayout);
     mainDialogLayout->addLayout(inputSumLayout);
     mainDialogLayout->addLayout(inputWalletLayout);
     mainDialogLayout->addLayout(inputCounterpartLayout);
