@@ -163,7 +163,7 @@ void UserInputWindow::execQuery(Table* table, Calendar* calendar)
         query.prepare(queryString);
         query.bindValue(":date", inputDateEditor->date().toString());
 
-        int inputSum = inputSumLine->text().toInt();
+        double inputSum = inputSumLine->text().toDouble();
 
         if (inputFlowCB->currentText() == "expense" && inputSum > 0 || inputFlowCB->currentText() == "income" && inputSum < 0) {
             inputSum = inputSum * -1;
@@ -179,7 +179,7 @@ void UserInputWindow::execQuery(Table* table, Calendar* calendar)
             inputVatCB->setCurrentText("0");
         }
 
-        query.bindValue(":vat", inputVatCB->currentText().toInt());
+        query.bindValue(":vat", inputVatCB->currentText().toDouble());
 
         if (table->getRowId().size() != 0) {
             query.bindValue(":id", table->getRowId().at(0));

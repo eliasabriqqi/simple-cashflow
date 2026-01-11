@@ -48,7 +48,7 @@ MainWindow::MainWindow(QWidget *parent)
 
     // Sum Balance
     int balanceColumn = 2;
-    int balanceSum = table->sumBalance(balanceColumn);
+    double balanceSum = table->sumBalance(balanceColumn);
     totalsum = new TotalSum(this, "Balance: ", balanceSum);
 
     QHBoxLayout *sumVatBtnHLayout = new QHBoxLayout();
@@ -62,7 +62,7 @@ MainWindow::MainWindow(QWidget *parent)
 
     // VAT Balance
     int vatColumn = 7;
-    int vatSum = table->sumVatBalance(balanceColumn, vatColumn);
+    double vatSum = table->sumVatBalance(balanceColumn, vatColumn);
     totalvat = new TotalSum(this, "Paid VAT: ", vatSum);
 
     QHBoxLayout *totalVatLayout = new QHBoxLayout();

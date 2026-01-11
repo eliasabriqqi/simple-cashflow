@@ -17,9 +17,8 @@ class Table : public QTableWidget
 public:
     Table(QWidget *parent = nullptr);
     ~Table();
-    int sumBalance(int balanceCol);
-    int sumVatBalance(int balanceCol, int vatCol);
-    int sumSelectedRowsBalance(int balanceCol);
+    double sumBalance(int balanceCol);
+    double sumVatBalance(int balanceCol, int vatCol);
     void fillTable(QDate startDate = QDate::currentDate(), QDate endDate = QDate::currentDate());
     QList<int> getRowId();
     int getRowNum();

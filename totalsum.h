@@ -9,14 +9,14 @@ class TotalSum : public QWidget
     Q_OBJECT
 
 public:
-    TotalSum(QWidget *parent = nullptr, QString title = "", int sum = 0);
+    TotalSum(QWidget *parent = nullptr, QString title = "", double sum = 0.0);
     ~TotalSum();
     QLabel* titleLabel{};
     QLabel* sumLabel{};
-    void setSumLabel(int sum);
+    void setSumLabel(double sum);
 
 public slots:
-    void updateTotalSum(int sum);
+    void updateTotalSum(double sum);
 };
 
 #endif // TOTALSUM_H

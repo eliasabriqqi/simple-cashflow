@@ -23,7 +23,7 @@ void UserInputEditWindow::showUserInputWindow(QString actionsCBValue, Table* tab
          QString format = "yyyy-MM-dd";
          inputDateEditor->setDate(QDate::fromString(date->text(), format));
 
-         if(sum->text().toInt() < 0) {
+         if(sum->text().toDouble() < 0) {
              inputFlowCB->setCurrentIndex(inputFlowCB->findText("expense"));
          } else {
              inputFlowCB->setCurrentIndex(inputFlowCB->findText("income"));

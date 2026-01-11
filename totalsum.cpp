@@ -1,6 +1,6 @@
 #include "totalsum.h"
 
-TotalSum::TotalSum(QWidget *parent, QString title, int sum) {
+TotalSum::TotalSum(QWidget *parent, QString title, double sum) {
 
     titleLabel = new QLabel();
     titleLabel->setText(title);
@@ -13,13 +13,13 @@ TotalSum::~TotalSum()
 
 }
 
-void TotalSum::setSumLabel(int sum)
+void TotalSum::setSumLabel(double sum)
 {
     sumLabel = new QLabel();
     sumLabel->setText(QString::number(sum));
 }
 
-void TotalSum::updateTotalSum(int sum)
+void TotalSum::updateTotalSum(double sum)
 {
     sumLabel->setText(QString::number(sum));
 }
