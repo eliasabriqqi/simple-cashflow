@@ -6,6 +6,9 @@ Table::Table(QWidget *parent, AuthData* authdata) {
     this->setHorizontalHeaderLabels(QStringList() << "" << "Date" << "Sum" << "Wallet" << "Counterpart" << "Operation" << "Category" << "VAT");
     this->setSortingEnabled(true);
     this->setSelectionBehavior(QAbstractItemView::SelectRows);
+    this->setEditTriggers(QAbstractItemView::NoEditTriggers);
+    this->setFocusPolicy(Qt::NoFocus);
+    this->setStyleSheet("QTableWidget::item:selected { background-color: #d2f4f0; color: black;}");
     this->fillTable(QDate::currentDate(), QDate::currentDate().addDays(1), authdata);
 
 }
@@ -103,6 +106,8 @@ void Table::fillTable(QDate startDate, QDate endDate, AuthData* authdata)
     int currentRow = 0;
 
     this->setSortingEnabled(false);
+    this->setColumnWidth(0, 50);
+    this->setColumnWidth(7, 50);
 
     QSqlQuery query;
     qDebug() << "getting user table in Table::fillTable(): " + authdata->getUserTable();

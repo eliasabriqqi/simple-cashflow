@@ -6,7 +6,7 @@ AuthWindow::AuthWindow(Database* db, AuthData* authdata) {
     setWindowTitle("Sign in");
 
     QVBoxLayout* authWindowLayout = new QVBoxLayout(this);
-    QLabel* inputDateLabel = new QLabel("Authorize with Goggle", this);
+    QLabel* inputDateLabel = new QLabel("Authorize with Google", this);
     QPushButton* authorizeBtn = new QPushButton("Sign in", this);
     authorizeBtn->setFixedWidth(100);
     authWindowLayout->setAlignment(Qt::AlignHCenter);

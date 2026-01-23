@@ -44,7 +44,7 @@ void UserInputEditWindow::showUserInputWindow(QString actionsCBValue, Table* tab
          show();
 
      } else if (rowList.size() > 1 && actionsCBValue == "Edit") {
-         QMessageBox::warning(this, tr("Warning"), tr("Please, check only one table record for editing"));
+         QMessageBox::warning(this, tr("Warning"), tr("Please, check only one table row for editing"));
      }
 }
 
