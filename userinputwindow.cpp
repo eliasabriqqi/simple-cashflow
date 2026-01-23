@@ -142,6 +142,11 @@ UserInputWindow::UserInputWindow(QWidget *parent) {
 
 }
 
+void UserInputWindow::setQueryString(AuthData* authdata)
+{
+    queryString = "";
+}
+
 QString UserInputWindow::getQueryString()
 {
     return queryString;
@@ -152,12 +157,13 @@ void UserInputWindow::showUserInputWindow()
     show();
 }
 
-void UserInputWindow::execQuery(Table* table, Calendar* calendar)
+void UserInputWindow::execQuery(Table* table, Calendar* calendar, AuthData* authdata)
 {
 
     if (inputSumLine->text() != "" && inputSumLine->text() != "" && inputCounterpartLine->text() != "" && inputOperationLine->text() != "" && inputCategoryLine->text() != "") {
 
         QSqlQuery query;
+        setQueryString(authdata);
         QString queryString = getQueryString();
 
         query.prepare(queryString);
@@ -187,7 +193,7 @@ void UserInputWindow::execQuery(Table* table, Calendar* calendar)
 
         query.exec();
 
-        table->fillTable(calendar->startDateEditor->date(), calendar->endDateEditor->date());
+        table->fillTable(calendar->startDateEditor->date(), calendar->endDateEditor->date(), authdata);
 
         inputSumLine->clear();
         inputCounterpartLine->clear();

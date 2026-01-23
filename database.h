@@ -3,6 +3,7 @@
 
 #include <QSqlDatabase>
 #include <QSqlQuery>
+#include <QSqlError>
 #include <QDate>
 #include <QDebug>
 
@@ -14,6 +15,7 @@ class Database : public QObject
 public:
     Database();
     ~Database();
+    void connectToDatabase();
 };
 
 #endif // DATABASE_H

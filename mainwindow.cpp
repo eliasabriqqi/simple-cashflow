@@ -1,13 +1,13 @@
 #include "mainwindow.h"
 #include "./ui_mainwindow.h"
 
-MainWindow::MainWindow(QWidget *parent)
-    : QMainWindow(parent)
+MainWindow::MainWindow(Database* db, AuthData* authdata)
+    : QMainWindow()
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
 
-    db = new Database();
+    setWindowTitle("Simple Cash Flow");
 
     QWidget* centralWidget = new QWidget(this);
     QVBoxLayout* mainLayout = new QVBoxLayout();
@@ -40,11 +40,12 @@ MainWindow::MainWindow(QWidget *parent)
     mainLayout->addLayout(actionsCalendarHLayout);
 
     // Table
-    table = new Table(centralWidget);
-    connect(calendar->applyDateRangeBtn, &QPushButton::clicked, table, [=]() {table->fillTable(calendar->startDateEditor->date(), calendar->endDateEditor->date());});
+    qDebug() << "getting user table in MainWindow: " + authdata->getUserTable();
+    table = new Table(centralWidget, authdata);
+    connect(calendar->applyDateRangeBtn, &QPushButton::clicked, table, [=]() {table->fillTable(calendar->startDateEditor->date(), calendar->endDateEditor->date(), authdata);});
     mainLayout->addWidget(table);
 
-    connect(actions->actionsApplyBtn, &QPushButton::clicked, table, [=]() {table->deleteRows(actions->actionsCB->currentText());});
+    connect(actions->actionsApplyBtn, &QPushButton::clicked, table, [=]() {table->deleteRows(actions->actionsCB->currentText(), authdata);});
 
     // Sum Balance
     int balanceColumn = 2;
@@ -84,15 +85,19 @@ MainWindow::MainWindow(QWidget *parent)
     sumVatBtnHLayout->addLayout(showInsertWindowBtnLayout);
     mainLayout->addLayout(sumVatBtnHLayout);
     connect(userInputInsertWindow->showInputInsertWindowBtn, &QPushButton::clicked, userInputInsertWindow, &UserInputInsertWindow::showUserInputWindow);
-    connect(userInputInsertWindow->okBtn, &QPushButton::clicked, userInputInsertWindow, [=]() {userInputInsertWindow->execQuery(table, calendar);});
+    connect(userInputInsertWindow->okBtn, &QPushButton::clicked, userInputInsertWindow, [=]() {userInputInsertWindow->execQuery(table, calendar, authdata);});
     connect(userInputInsertWindow->cancelBtn, &QPushButton::clicked, userInputInsertWindow, &QDialog::close);
+    connect(userInputInsertWindow->okBtn, &QPushButton::clicked, totalsum, [=]() {totalsum->updateTotalSum(table->sumBalance(balanceColumn));});
+    connect(userInputInsertWindow->okBtn, &QPushButton::clicked, totalvat, [=]() {totalvat->updateTotalSum(table->sumVatBalance(balanceColumn, vatColumn));});
 
     // Show Input Edit Window
     UserInputEditWindow* userInputEditWindow = new UserInputEditWindow(this);
     connect(actions->actionsApplyBtn, &QPushButton::clicked, userInputEditWindow, [=]() {userInputEditWindow->showUserInputWindow(actions->actionsCB->currentText(), table);});
     connect(userInputEditWindow->cancelBtn, &QPushButton::clicked, userInputEditWindow, &QDialog::close);
-    connect(userInputEditWindow->okBtn, &QPushButton::clicked, userInputEditWindow, [=]() {userInputEditWindow->execQuery(table, calendar);});
-    connect(actions->actionsApplyBtn, &QPushButton::clicked, table, [=]() {if(actions->actionsCB->currentText() == "Delete") {table->fillTable(calendar->startDateEditor->date(), calendar->endDateEditor->date());} ;});
+    connect(userInputEditWindow->okBtn, &QPushButton::clicked, userInputEditWindow, [=]() {userInputEditWindow->execQuery(table, calendar, authdata);});
+    connect(actions->actionsApplyBtn, &QPushButton::clicked, table, [=]() {if(actions->actionsCB->currentText() == "Delete") {table->fillTable(calendar->startDateEditor->date(), calendar->endDateEditor->date(), authdata);} ;});
+    connect(userInputEditWindow->okBtn, &QPushButton::clicked, totalsum, [=]() {totalsum->updateTotalSum(table->sumBalance(balanceColumn));});
+    connect(userInputEditWindow->okBtn, &QPushButton::clicked, totalvat, [=]() {totalvat->updateTotalSum(table->sumVatBalance(balanceColumn, vatColumn));});
 
     centralWidget->setLayout(mainLayout);
     setCentralWidget(centralWidget);

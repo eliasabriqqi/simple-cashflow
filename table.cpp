@@ -1,12 +1,12 @@
 #include "table.h"
 
-Table::Table(QWidget *parent) {
+Table::Table(QWidget *parent, AuthData* authdata) {
 
     this->setColumnCount(8);
     this->setHorizontalHeaderLabels(QStringList() << "" << "Date" << "Sum" << "Wallet" << "Counterpart" << "Operation" << "Category" << "VAT");
     this->setSortingEnabled(true);
     this->setSelectionBehavior(QAbstractItemView::SelectRows);
-    this->fillTable(QDate::currentDate(), QDate::currentDate().addDays(1));
+    this->fillTable(QDate::currentDate(), QDate::currentDate().addDays(1), authdata);
 
 }
 
@@ -94,10 +94,9 @@ double Table::sumVatBalance(int balanceCol, int vatCol)
         return totalVat;
     }
 
-
 }
 
-void Table::fillTable(QDate startDate, QDate endDate)
+void Table::fillTable(QDate startDate, QDate endDate, AuthData* authdata)
 {
 
     this->setRowCount(0);
@@ -106,7 +105,9 @@ void Table::fillTable(QDate startDate, QDate endDate)
     this->setSortingEnabled(false);
 
     QSqlQuery query;
-    query.exec("SELECT id, date, sum, wallet, counterpart, operation, category, vat FROM cashflow_table WHERE date BETWEEN '" + startDate.toString() + "' AND '" + endDate.toString() + "' ORDER BY id ASC");
+    qDebug() << "getting user table in Table::fillTable(): " + authdata->getUserTable();
+    QString userTable = authdata->getUserTable();
+    query.exec("SELECT id, date, sum, wallet, counterpart, operation, category, vat FROM " + userTable + " WHERE date BETWEEN '" + startDate.toString() + "' AND '" + endDate.toString() + "' ORDER BY id ASC");
 
     while (query.next()) {
 
@@ -189,7 +190,7 @@ int Table::getRowNum()
     return -1;
 }
 
-void Table::deleteRows(QString actionsCBValue)
+void Table::deleteRows(QString actionsCBValue, AuthData* authdata)
 {
 
     if (actionsCBValue == "Delete") {
@@ -197,8 +198,10 @@ void Table::deleteRows(QString actionsCBValue)
         QList<int> rowIdList = getRowId();
         QSqlQuery query;
 
+        QString userTable = authdata->getUserTable();
+
         for (int i = 0; i < rowIdList.size(); i++) {
-            query.prepare("DELETE FROM cashflow_table WHERE id = :id");
+            query.prepare("DELETE FROM " + userTable + " WHERE id = :id");
             query.bindValue(":id", rowIdList[i]);
             query.exec();
         }

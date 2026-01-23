@@ -5,6 +5,11 @@ UserInputEditWindow::UserInputEditWindow(QWidget *parent) {
     setWindowTitle("Edit");
 }
 
+void UserInputEditWindow::setQueryString(AuthData *authdata)
+{
+    queryString  = "UPDATE " + authdata->getUserTable() + " SET date=:date, sum=:sum, wallet=:wallet, counterpart=:counterpart, operation=:operation, category=:category, vat=:vat WHERE id=:id";
+}
+
 void UserInputEditWindow::showUserInputWindow(QString actionsCBValue, Table* table)
 {
     QList<int> rowList = table->getRowId();

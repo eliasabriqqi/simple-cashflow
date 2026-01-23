@@ -9,6 +9,7 @@
 #include <QLineEdit>
 #include <QDateEdit>
 #include <QComboBox>
+#include "authdata.h"
 #include "database.h"
 #include "table.h"
 #include "calendar.h"
@@ -22,6 +23,7 @@ public:
     UserInputWindow(QWidget *parent = nullptr);
     QPushButton* okBtn{};
     QPushButton* cancelBtn{};
+    virtual void setQueryString(AuthData* authdata);
     virtual QString getQueryString();
 
 protected:
@@ -37,7 +39,7 @@ protected:
 
 public slots:
     void showUserInputWindow();
-    void execQuery(Table* table, Calendar* calendar);
+    void execQuery(Table* table, Calendar* calendar, AuthData* authdata);
 
 private:
     QString queryString{};

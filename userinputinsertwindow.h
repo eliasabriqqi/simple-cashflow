@@ -8,10 +8,11 @@ class UserInputInsertWindow : public UserInputWindow
 public:
     UserInputInsertWindow(QWidget *parent = nullptr);
     QPushButton* showInputInsertWindowBtn{};
+    void setQueryString(AuthData* authdata) override;
     QString getQueryString() override;
 
 private:
-    QString queryString = "INSERT INTO cashflow_table (date, sum, wallet, counterpart, operation, category, vat) VALUES (:date, :sum, :wallet, :counterpart, :operation, :category, :vat)";
+    QString queryString{};
 };
 
 #endif // USERINPUTINSERTWINDOW_H

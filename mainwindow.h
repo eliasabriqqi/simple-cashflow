@@ -3,6 +3,7 @@
 
 #include <QMainWindow>
 #include "database.h"
+#include "authdata.h"
 #include "actions.h"
 #include "calendar.h"
 #include "table.h"
@@ -21,12 +22,11 @@ class MainWindow : public QMainWindow
     Q_OBJECT
 
 public:
-    MainWindow(QWidget *parent = nullptr);
+    MainWindow(Database* db, AuthData* authdata);
     ~MainWindow();
 
 private:
     Ui::MainWindow *ui;
-    Database* db{};
     Table* table{};
     TotalSum* totalsum{};
     TotalSum* totalvat{};

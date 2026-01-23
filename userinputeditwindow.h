@@ -11,13 +11,14 @@ class UserInputEditWindow : public UserInputWindow
 
 public:
     UserInputEditWindow(QWidget *parent = nullptr);
+    void setQueryString(AuthData* authdata) override;
     QString getQueryString() override;
 
 public slots:
     void showUserInputWindow(QString actionsCBValue, Table* table);
 
 private:
-    QString queryString = "UPDATE cashflow_table SET date=:date, sum=:sum, wallet=:wallet, counterpart=:counterpart, operation=:operation, category=:category, vat=:vat WHERE id=:id";
+    QString queryString{};
 };
 
 #endif // USERINPUTEDITWINDOW_H
