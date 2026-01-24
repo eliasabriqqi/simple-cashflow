@@ -8,9 +8,9 @@ UserInputWindow::UserInputWindow(QWidget *parent) {
 
     // Date Input - left, Flow Input - right
 
-    QHBoxLayout* dateFlowHLayout = new QHBoxLayout(this);
+    QHBoxLayout* dateFlowHLayout = new QHBoxLayout();
 
-    QVBoxLayout* inputDateLayout = new QVBoxLayout(this);
+    QVBoxLayout* inputDateLayout = new QVBoxLayout();
     QLabel* inputDateLabel = new QLabel("Date:", this);
     inputDateEditor = new QDateEdit(QDate::currentDate(), this);
     inputDateEditor->setFixedWidth(130);
@@ -20,7 +20,7 @@ UserInputWindow::UserInputWindow(QWidget *parent) {
     inputDateLayout->addWidget(inputDateEditor);
     inputDateLayout->addStretch();
 
-    QVBoxLayout* inputFlowLayout = new QVBoxLayout(this);
+    QVBoxLayout* inputFlowLayout = new QVBoxLayout();
     QLabel* inputFlowLabel = new QLabel("Flow:", this);
     inputFlowCB = new QComboBox(this);
     inputFlowCB->addItem("expense");
@@ -36,7 +36,7 @@ UserInputWindow::UserInputWindow(QWidget *parent) {
 
     // Sum Input
 
-    QVBoxLayout* inputSumLayout = new QVBoxLayout(this);
+    QVBoxLayout* inputSumLayout = new QVBoxLayout();
     QLabel* inputSumLabel = new QLabel("Sum:", this);
     inputSumLine = new QLineEdit(this);
     inputSumLine->setFixedWidth(120);
@@ -46,7 +46,7 @@ UserInputWindow::UserInputWindow(QWidget *parent) {
 
     // Wallet Input
 
-    QVBoxLayout* inputWalletLayout = new QVBoxLayout(this);
+    QVBoxLayout* inputWalletLayout = new QVBoxLayout();
     QLabel* inputWalletLabel = new QLabel("Wallet:", this);
     inputWalletCB = new QComboBox(this);
     inputWalletCB->addItem("Tbank");
@@ -59,7 +59,7 @@ UserInputWindow::UserInputWindow(QWidget *parent) {
 
     // Counterpart Input
 
-    QVBoxLayout* inputCounterpartLayout = new QVBoxLayout(this);
+    QVBoxLayout* inputCounterpartLayout = new QVBoxLayout();
     QLabel* inputCounterpartLabel = new QLabel("Counterpart:", this);
     inputCounterpartLine = new QLineEdit(this);
     inputCounterpartLine->setFixedWidth(170);
@@ -69,7 +69,7 @@ UserInputWindow::UserInputWindow(QWidget *parent) {
 
     // Operation Input
 
-    QVBoxLayout* inputOperationLayout = new QVBoxLayout(this);
+    QVBoxLayout* inputOperationLayout = new QVBoxLayout();
     QLabel* inputOperationLabel = new QLabel("Operation:", this);
     inputOperationLine = new QLineEdit(this);
     inputOperationLine->setFixedWidth(170);
@@ -79,9 +79,9 @@ UserInputWindow::UserInputWindow(QWidget *parent) {
 
     // Category Input & Notification
 
-    QHBoxLayout* categoryNotificationHLayout = new QHBoxLayout(this);
+    QHBoxLayout* categoryNotificationHLayout = new QHBoxLayout();
 
-    QVBoxLayout* inputCategoryLayout = new QVBoxLayout(this);
+    QVBoxLayout* inputCategoryLayout = new QVBoxLayout();
     QLabel* inputCategoryLabel = new QLabel("Category:", this);
     inputCategoryLine = new QLineEdit(this);
     inputCategoryLine->setFixedWidth(170);
@@ -89,7 +89,7 @@ UserInputWindow::UserInputWindow(QWidget *parent) {
     inputCategoryLayout->addWidget(inputCategoryLine);
     inputCategoryLayout->addStretch();
 
-    QVBoxLayout* notificationLayout = new QVBoxLayout(this);
+    QVBoxLayout* notificationLayout = new QVBoxLayout();
     notificationLabel = new QLabel(this);
     notificationLabel->setText("Fill out every field");
     notificationLabel->setStyleSheet("QLabel { color : red; }");
@@ -103,8 +103,8 @@ UserInputWindow::UserInputWindow(QWidget *parent) {
 
     // VAT Input
 
-    QHBoxLayout* inputVatBtnLayout = new QHBoxLayout(this);
-    QVBoxLayout* inputVatLayout = new QVBoxLayout(this);
+    QHBoxLayout* inputVatBtnLayout = new QHBoxLayout();
+    QVBoxLayout* inputVatLayout = new QVBoxLayout();
     QLabel* inputVatLabel = new QLabel("VAT(%):", this);
     inputVatCB = new QComboBox(this);
     inputVatCB->addItem("22");
@@ -120,7 +120,7 @@ UserInputWindow::UserInputWindow(QWidget *parent) {
 
     // Add & Cancel Buttons
 
-    QHBoxLayout* buttonsLayout = new QHBoxLayout(this);
+    QHBoxLayout* buttonsLayout = new QHBoxLayout();
     okBtn = new QPushButton("Ok", this);
     okBtn->setFixedWidth(70);
     cancelBtn = new QPushButton("Cancel", this);
