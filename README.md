@@ -9,4 +9,10 @@
 <img src="https://ru.abriqqi.com/descargas/pics/cashflow3.png" style="width: 400px" />
 
 <h2>Future Updates</h2><br>
-Upcoming versions (if any) will support web and mobile devices, and have flexible user personalization, e.g. currency / wallet / tax settings, more authorization options and localization.
+<p>Upcoming versions (if any) will support web and mobile devices, and have flexible user personalization, e.g. currency / wallet / tax settings, more authorization options and localization.</p>
+
+<h2>License</h2><br>
+<p>GNU General Public License (GPL).</p>
+
+<h2>Download</h2><br>
+<p><a href="https://ru.abriqqi.com/descargas/apps/cashflow/SimpleCashflowInstaller.zip">Simple Cashflow installer for Windows</a></p>
